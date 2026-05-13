@@ -82,6 +82,12 @@ function createMockSpan(): MockSpan {
     recordException() {
       return this;
     },
+    addLink() {
+      return this;
+    },
+    addLinks() {
+      return this;
+    },
   };
 }
 
