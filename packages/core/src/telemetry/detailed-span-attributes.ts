@@ -118,11 +118,12 @@ export function addToolSchemaAttributes(
     const hashKey = `tool_${hash}`;
     if (!seenHashes.has(hashKey)) {
       seenHashes.add(hashKey);
-      const { content } = truncateContent(toolJson);
+      const { content, truncated } = truncateContent(toolJson);
       span.addEvent('tool_schema', {
         tool_name: name,
         tool_hash: hash,
         tool_definition: content,
+        ...(truncated && { tool_definition_truncated: true }),
       });
     }
   }
